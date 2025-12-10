@@ -42,7 +42,9 @@ Spawns emojis or text raining from the screen.
 ```javascript
 // Simple: Instant burst of fire
 CanvasFX.Rain("🔥");
+```
 
+```javascript
 // Complete: Rain for 5 seconds sideways
 CanvasFX.Rain("🌧️", { 
     time: 5, 
@@ -69,8 +71,10 @@ Spawns images raining from the screen.
 
 ```javascript
 // Simple
-CanvasFX.RainImage("icons/svg/skull.svg");
+CanvasFX.RainImage("modules/canvas-fx/assets/images/cute-head.webp");
+```
 
+```javascript
 // Complete
 CanvasFX.RainImage("modules/canvas-fx/assets/images/cute-head.webp", { 
     scale: 0.5, 
@@ -91,7 +95,9 @@ Shakes the interface to simulate impact.
 ```javascript
 // Simple
 CanvasFX.ScreenShake();
+```
 
+```javascript
 // Complete
 CanvasFX.ScreenShake({ intensity: "extreme", duration: 2000 });
 ```
@@ -107,7 +113,9 @@ Simulates the screen breaking into shards. *Includes a screen shake.*
 ```javascript
 // Simple
 CanvasFX.GlassShatter();
+```
 
+```javascript
 // Complete
 CanvasFX.GlassShatter({ 
     count: 200, 
@@ -128,7 +136,9 @@ Toggles a pulsing colored border used for alerts (e.g., Low Health).
 ```javascript
 // Simple (Toggle)
 CanvasFX.ScreenBorder();
+```
 
+```javascript
 // Complete
 CanvasFX.ScreenBorder({ active: true, color: "#00ff00", thickness: 50 });
 ```
@@ -147,7 +157,9 @@ A sudden bright flash of light (e.g., Lightning, Explosion).
 ```javascript
 // Simple
 CanvasFX.Flash();
+```
 
+```javascript
 // Complete (Thunderstorm)
 CanvasFX.Flash({ 
     duration: 300, 
@@ -177,7 +189,9 @@ Displays a massive text overlay.
 ```javascript
 // Simple
 CanvasFX.Text("VICTORY!");
+```
 
+```javascript
 // Complete
 CanvasFX.Text("BOSS FIGHT", { 
     color: "red", 
@@ -202,7 +216,9 @@ Displays a full-screen image or video.
 ```javascript
 // Simple
 CanvasFX.ScreenCover("modules/canvas-fx/assets/images/light-vs-dark.webp");
+```
 
+```javascript
 // Complete
 CanvasFX.ScreenCover("modules/canvas-fx/assets/cinematic.webm", { 
     duration: 15, 
@@ -222,7 +238,9 @@ Adds cinematic black bars to the top and bottom.
 ```javascript
 // Simple
 CanvasFX.Letterbox();
+```
 
+```javascript
 // Complete
 CanvasFX.Letterbox({ active: true, height: "15vh" });
 ```
@@ -239,9 +257,11 @@ Closes and opens theater curtains.
 ```javascript
 // Simple
 CanvasFX.Curtain();
+```
 
+```javascript
 // Complete
-CanvasFX.Curtain({ duration: 5000, image: "my-assets/curtain_blue.webp" });
+CanvasFX.Curtain({ duration: 5000, image: "modules/canvas-fx/assets/images/curtain.webp" });
 ```
 
 ### 11. Spin
@@ -257,7 +277,9 @@ Rotates the entire game view.
 ```javascript
 // Simple
 CanvasFX.Spin();
+```
 
+```javascript
 // Complete
 CanvasFX.Spin({ angle: 180, duration: 5000, direction: "counter-clockwise" });
 ```
@@ -275,7 +297,9 @@ Makes the screen zoom in and out rhythmically (heartbeat effect).
 ```javascript
 // Simple
 CanvasFX.Pulsate();
+```
 
+```javascript
 // Complete
 CanvasFX.Pulsate({ intensity: 3, duration: 800, iterations: "infinite" });
 ```
@@ -293,7 +317,9 @@ Applies a multiply color blend to the screen.
 ```javascript
 // Simple
 CanvasFX.Colorfy();
+```
 
+```javascript
 // Complete
 CanvasFX.Colorfy({ color: "#00ff00", opacity: 0.2, duration: 5 });
 ```
@@ -310,7 +336,9 @@ Blurs the screen.
 ```javascript
 // Simple
 CanvasFX.Blur();
+```
 
+```javascript
 // Complete
 CanvasFX.Blur({ intensity: 10, duration: 2 });
 ```
@@ -328,7 +356,9 @@ Darkens the edges of the screen.
 ```javascript
 // Simple
 CanvasFX.Vignette();
+```
 
+```javascript
 // Complete
 CanvasFX.Vignette({ intensity: 0.9, duration: 10, color: "darkred" });
 ```
@@ -361,7 +391,9 @@ Displays a large number that counts from a start value to an end value.
 ```javascript
 // Simple
 CanvasFX.Countdown();
+```
 
+```javascript
 // Complete
 CanvasFX.Countdown({ start: 60, end: 0, color: "red" });
 ```
@@ -381,7 +413,9 @@ Displays a sequence of images from a folder with crossfade transitions. Stops au
 ```javascript
 // Simple
 CanvasFX.Slideshow("modules/canvas-fx/assets/images/slideshow");
+```
 
+```javascript
 // Complete
 CanvasFX.Slideshow("worlds/my-world/scenes/flashback", { interval: 5, fade: 2000 });
 ```
@@ -399,7 +433,7 @@ CanvasFX.Flash();
 
 ### Clear
 Immediately stops and removes all active effects, filters, and animations.
-https://github.com/brunocalado/canvas-fx/wiki/_new
+
 ```javascript
 CanvasFX.Clear();
 ```
