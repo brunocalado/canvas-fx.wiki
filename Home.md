@@ -417,7 +417,7 @@ CanvasFX.Slideshow("modules/canvas-fx/assets/images/slideshow");
 
 ```javascript
 // Complete
-CanvasFX.Slideshow("worlds/my-world/scenes/flashback", { interval: 5, fade: 2000 });
+CanvasFX.Slideshow("modules/canvas-fx/assets/images/slideshow", { interval: 5, fade: 2000 });
 ```
 
 ### Utility: Delay
