@@ -2,6 +2,15 @@
 
 **Canvas FX** provides cinematic visual effects for Foundry VTT using a lightweight DOM-based system. All effects are synchronized between the Game Master and players via sockets.
 
+## Tools
+
+Before writing macros, you can use these tools to test effects:
+
+- `CanvasFX.Builder()`: Opens a UI to configure, test, and generate macro code for effects.
+- `CanvasFX.Demo()`: Opens a gallery of pre-configured examples.
+
+---
+
 ## API Reference
 
 The module exposes a global object `CanvasFX`. Use these commands inside any **Script Macro**.
@@ -24,18 +33,23 @@ Spawns emojis or text raining from the screen.
 - `content` (String): The emoji or text to rain (e.g., "🔥", "Gold"). **Required**.
 
 **Options:**
-- `count` (Number): Total particles to spawn in a burst. Default: `20` (Code default) / `80` (Builder default).
+- `count` (Number): Total particles to spawn in a burst. Default: `20`.
 - `speed` (Number): Fall speed in pixels per second. Default: `300`.
 - `scale` (Number): Size multiplier. Default: `1`.
 - `time` (Number): Duration of the emitter in seconds. If `0`, it spawns a single burst defined by `count`. Default: `0`.
 - `direction` (String): "top-bottom", "bottom-top", "left-right", "right-left". Default: `"top-bottom"`.
 
 ```javascript
-// Instant burst of fire
-CanvasFX.Rain("🔥", { count: 50, speed: 400 });
+// Simple: Instant burst of fire
+CanvasFX.Rain("🔥");
 
-// Rain for 5 seconds
-CanvasFX.Rain("🌧️", { time: 5, speed: 500, direction: "top-bottom" });
+// Complete: Rain for 5 seconds sideways
+CanvasFX.Rain("🌧️", { 
+    time: 5, 
+    speed: 500, 
+    direction: "left-right", 
+    audio: "sounds/rain.mp3" 
+});
 ```
 
 ### 2. RainImage
@@ -47,14 +61,22 @@ Spawns images raining from the screen.
 - `path` (String): URL/Path to the image file. **Required**.
 
 **Options:**
-- `count` (Number): Total particles (burst). Default: `20` (Code default) / `80` (Builder default).
+- `count` (Number): Total particles (burst). Default: `20`.
 - `speed` (Number): Fall speed. Default: `300`.
 - `scale` (Number): Size multiplier. Default: `1`.
 - `time` (Number): Emitter duration in seconds. Default: `0`.
 - `direction` (String): Direction of fall. Default: `"top-bottom"`.
 
 ```javascript
-CanvasFX.RainImage("icons/svg/skull.svg", { scale: 0.5, count: 50 });
+// Simple
+CanvasFX.RainImage("icons/svg/skull.svg");
+
+// Complete
+CanvasFX.RainImage("modules/canvas-fx/assets/images/cute-head.webp", { 
+    scale: 0.5, 
+    count: 50, 
+    direction: "bottom-top" 
+});
 ```
 
 ### 3. ScreenShake
@@ -67,7 +89,11 @@ Shakes the interface to simulate impact.
 - `duration` (Number): Duration in milliseconds. Default: `500`.
 
 ```javascript
-CanvasFX.ScreenShake({ intensity: "extreme", duration: 1000 });
+// Simple
+CanvasFX.ScreenShake();
+
+// Complete
+CanvasFX.ScreenShake({ intensity: "extreme", duration: 2000 });
 ```
 
 ### 4. GlassShatter
@@ -79,7 +105,14 @@ Simulates the screen breaking into shards. *Includes a screen shake.*
 - `count` (Number): Number of shards. Default: `50`.
 
 ```javascript
-CanvasFX.GlassShatter({ count: 200, audio: "modules/canvas-fx/assets/audio/glass_shatter.mp3" });
+// Simple
+CanvasFX.GlassShatter();
+
+// Complete
+CanvasFX.GlassShatter({ 
+    count: 200, 
+    audio: "modules/canvas-fx/assets/audio/glass_shatter.mp3" 
+});
 ```
 
 ### 5. ScreenBorder
@@ -93,7 +126,11 @@ Toggles a pulsing colored border used for alerts (e.g., Low Health).
 - `thickness` (Number): Border width in pixels. Default: `20`.
 
 ```javascript
-CanvasFX.ScreenBorder({ active: true, color: "#ff0000", thickness: 30 });
+// Simple (Toggle)
+CanvasFX.ScreenBorder();
+
+// Complete
+CanvasFX.ScreenBorder({ active: true, color: "#00ff00", thickness: 50 });
 ```
 
 ### 6. Flash
@@ -108,8 +145,17 @@ A sudden bright flash of light (e.g., Lightning, Explosion).
 - `interval` (Number): Time between flashes in milliseconds. Default: `100`.
 
 ```javascript
-// Thunderstorm effect
-CanvasFX.Flash({ duration: 300, iterations: 1, audio: "modules/canvas-fx/assets/audio/thunder.mp3" });
+// Simple
+CanvasFX.Flash();
+
+// Complete (Thunderstorm)
+CanvasFX.Flash({ 
+    duration: 300, 
+    iterations: 3, 
+    interval: 150, 
+    color: "#aaaaFF",
+    audio: "modules/canvas-fx/assets/audio/thunder.mp3" 
+});
 ```
 
 ### 7. Text
@@ -126,13 +172,23 @@ Displays a massive text overlay.
 - `backgroundColor` (String): Background color. Default: `"black"`.
 - `fontFamily` (String): Font family. Default: `"Impact, sans-serif"`.
 - `fill` (String): Background style. "box" (auto width), "band" (full width), "full" (entire screen). Default: `"box"`.
+- `animation` (String): "none", "pulse", "shake". Default: `"none"`.
 
 ```javascript
-CanvasFX.Text("VICTORY!", { color: "gold", fill: "full", duration: 5 });
+// Simple
+CanvasFX.Text("VICTORY!");
+
+// Complete
+CanvasFX.Text("BOSS FIGHT", { 
+    color: "red", 
+    fill: "band", 
+    duration: 5,
+    animation: "shake"
+});
 ```
 
 ### 8. ScreenCover
-Displays a full-screen image or video (looping).
+Displays a full-screen image or video.
 
 **Syntax:** `CanvasFX.ScreenCover(path, options)`
 
@@ -144,7 +200,14 @@ Displays a full-screen image or video (looping).
 - `opacity` (Number): Opacity (0.0 to 1.0). Default: `1.0`.
 
 ```javascript
-CanvasFX.ScreenCover("modules/canvas-fx/assets/cinematic.webm", { duration: 10 });
+// Simple
+CanvasFX.ScreenCover("modules/canvas-fx/assets/images/light-vs-dark.webp");
+
+// Complete
+CanvasFX.ScreenCover("modules/canvas-fx/assets/cinematic.webm", { 
+    duration: 15, 
+    opacity: 0.8 
+});
 ```
 
 ### 9. Letterbox
@@ -157,6 +220,10 @@ Adds cinematic black bars to the top and bottom.
 - `height` (String): Height of the bars. Default: `"12vh"`.
 
 ```javascript
+// Simple
+CanvasFX.Letterbox();
+
+// Complete
 CanvasFX.Letterbox({ active: true, height: "15vh" });
 ```
 
@@ -170,7 +237,11 @@ Closes and opens theater curtains.
 - `image` (String): Texture path for the curtain. Default: Built-in red curtain.
 
 ```javascript
-CanvasFX.Curtain({ duration: 3000 });
+// Simple
+CanvasFX.Curtain();
+
+// Complete
+CanvasFX.Curtain({ duration: 5000, image: "my-assets/curtain_blue.webp" });
 ```
 
 ### 11. Spin
@@ -184,7 +255,11 @@ Rotates the entire game view.
 - `direction` (String): "clockwise" or "counter-clockwise". Default: `"clockwise"`.
 
 ```javascript
-CanvasFX.Spin({ angle: 180, duration: 5000 });
+// Simple
+CanvasFX.Spin();
+
+// Complete
+CanvasFX.Spin({ angle: 180, duration: 5000, direction: "counter-clockwise" });
 ```
 
 ### 12. Pulsate
@@ -198,6 +273,10 @@ Makes the screen zoom in and out rhythmically (heartbeat effect).
 - `iterations` (String/Number): Number of beats or "infinite". Default: `5`.
 
 ```javascript
+// Simple
+CanvasFX.Pulsate();
+
+// Complete
 CanvasFX.Pulsate({ intensity: 3, duration: 800, iterations: "infinite" });
 ```
 
@@ -212,6 +291,10 @@ Applies a multiply color blend to the screen.
 - `duration` (Number): Auto-remove after seconds. If 0, stays until cleared. Default: `0`.
 
 ```javascript
+// Simple
+CanvasFX.Colorfy();
+
+// Complete
 CanvasFX.Colorfy({ color: "#00ff00", opacity: 0.2, duration: 5 });
 ```
 
@@ -225,6 +308,10 @@ Blurs the screen.
 - `duration` (Number): Auto-remove after seconds. Default: `0`.
 
 ```javascript
+// Simple
+CanvasFX.Blur();
+
+// Complete
 CanvasFX.Blur({ intensity: 10, duration: 2 });
 ```
 
@@ -239,10 +326,14 @@ Darkens the edges of the screen.
 - `duration` (Number): Auto-remove after seconds. Default: `0`.
 
 ```javascript
-CanvasFX.Vignette({ intensity: 0.9, duration: 10 });
+// Simple
+CanvasFX.Vignette();
+
+// Complete
+CanvasFX.Vignette({ intensity: 0.9, duration: 10, color: "darkred" });
 ```
 
-### 16. Night Vision / Black & White
+### 16. Night Vision / Black & White (Filter)
 Preset filters.
 
 **Syntax:**
@@ -252,9 +343,63 @@ Preset filters.
 **Options:**
 - `duration` (Number): Auto-remove after seconds. Default: `0`.
 
+```javascript
+CanvasFX.NightVision({ duration: 10 });
+```
+
+### 17. Countdown
+Displays a large number that counts from a start value to an end value.
+
+**Syntax:** `CanvasFX.Countdown(options)`
+
+**Options:**
+- `start` (Number): Number to start at. Default: `10`.
+- `end` (Number): Number to end at. Default: `0`.
+- `color` (String): Color of the text. Default: `"white"`.
+- `audio` (String): Path to a tick sound effect played on every change. Default: Built-in click.
+
+```javascript
+// Simple
+CanvasFX.Countdown();
+
+// Complete
+CanvasFX.Countdown({ start: 60, end: 0, color: "red" });
+```
+
+### 18. Slideshow
+Displays a sequence of images from a folder with crossfade transitions. Stops automatically after the last image.
+
+**Syntax:** `CanvasFX.Slideshow(path, options)`
+
+**Arguments:**
+- `path` (String): Folder path containing images. **Required**.
+
+**Options:**
+- `interval` (Number): Seconds to display each slide. Default: `3`.
+- `fade` (Number): Crossfade duration in milliseconds. Default: `1000`.
+
+```javascript
+// Simple
+CanvasFX.Slideshow("modules/canvas-fx/assets/images/slideshow");
+
+// Complete
+CanvasFX.Slideshow("worlds/my-world/scenes/flashback", { interval: 5, fade: 2000 });
+```
+
+### Utility: Delay
+Pauses the macro execution for a set amount of time. Useful for chaining effects.
+
+**Syntax:** `await CanvasFX.Delay(seconds)`
+
+```javascript
+CanvasFX.Rain("🌧️", { time: 3 });
+await CanvasFX.Delay(3);
+CanvasFX.Flash();
+```
+
 ### Clear
 Immediately stops and removes all active effects, filters, and animations.
-
+https://github.com/brunocalado/canvas-fx/wiki/_new
 ```javascript
 CanvasFX.Clear();
 ```
