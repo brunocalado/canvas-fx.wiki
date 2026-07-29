@@ -1,1 +1,1 @@
-👉 **[Read the Wiki & API Reference](docs/wiki.md)**
+👉 **[Read the Wiki & API Reference](https://github.com/brunocalado/canvas-fx/blob/main/docs/wiki.md)**
